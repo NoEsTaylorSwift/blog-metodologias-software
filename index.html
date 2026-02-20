@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ingeniería de Software — Trabajo académico</title>
+    <meta name="author" content="Mariela Esperanza Félix Tomás">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg:#f6f8fb;
+            --card:#ffffff;
+            --primary:#0b3d91;
+            --accent:#b83280;
+            --muted:#6b7280;
+            --surface:#eef6ff;
+            --glass: rgba(255,255,255,0.7);
+            --gap:24px;
+        }
+
+        /* Contenedor y tipografía */
+        html,body{ height:100%; }
+        body {
+            margin: 24px auto;
+            max-width: 1100px;
+            font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+            background-color: var(--bg);
+            color: #0f1724;
+            line-height: 1.7;
+            -webkit-font-smoothing:antialiased;
+        }
+
+        header{
+            background: linear-gradient(90deg, rgba(11,61,145,0.95), rgba(184,50,128,0.85));
+            color: white;
+            padding: 36px;
+            border-radius: 10px;
+            box-shadow: 0 12px 40px rgba(11,61,145,0.08);
+        }
+
+        .header-inner{ display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+        .branding{ display:flex; gap:14px; align-items:center; }
+        .brand-logo{ width:72px; height:72px; border-radius:8px; background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; font-weight:700; font-family: 'Merriweather', serif; }
+        .portada {
+            max-width:780px;
+        }
+        .portada h1{ font-family:'Merriweather', serif; margin:0; font-size:1.6rem; letter-spacing:0.2px; }
+        .meta{ font-size:0.95rem; opacity:0.95; margin-top:6px; }
+
+        /* Navegación */
+        nav{
+            display:flex;
+            gap:10px;
+            justify-content:center;
+            align-items:center;
+            margin-top:18px;
+            background:rgba(255,255,255,0.06);
+            padding:10px;
+            border-radius:10px;
+            backdrop-filter: blur(4px);
+        }
+        nav a{
+            color: white;
+            text-decoration:none;
+            padding:8px 12px;
+            border-radius:8px;
+            font-weight:600;
+            font-size:0.95rem;
+            opacity:0.95;
+        }
+        nav a.active, nav a:hover{ background: rgba(255,255,255,0.12); transform:translateY(-2px); }
+
+        /* Layout principal */
+        main{ margin-top:20px; display:grid; grid-template-columns: 1fr; gap:20px; }
+        .lead{ background:var(--surface); padding:16px; border-radius:10px; color:var(--muted); box-shadow:0 6px 18px rgba(11,61,145,0.03); }
+
+        section{
+            padding:24px;
+            background:var(--card);
+            border-radius:10px;
+            box-shadow: 0 8px 20px rgba(15,23,36,0.04);
+            border-left:6px solid var(--accent);
+        }
+        h2{ color:var(--primary); font-family:'Merriweather', serif; margin-top:0; }
+        h3{ color:var(--accent); margin-bottom:6px; }
+
+        .code-example{ background:#f6f8fb; border:1px solid #e6eef7; padding:12px; border-radius:8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; font-size:0.95rem; color:#0b1220; }
+
+        /* Tabla comparativa */
+        table{ width:100%; border-collapse:collapse; margin-top:12px; }
+        th, td{ padding:12px 10px; text-align:left; border-bottom:1px solid #eef2f8; font-size:0.95rem; }
+        th{ background:#fbfdff; color:var(--primary); font-weight:700; }
+
+        /* Glosario/apéndice estilo */
+        .small{ font-size:0.9rem; color:var(--muted); }
+        .card-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+
+        /* Footer y elemento interactivo */
+        footer{ text-align:center; color:var(--muted); padding:16px; margin-top:12px; font-weight:600; }
+        #toTop{ position:fixed; right:20px; bottom:24px; background:var(--primary); color:#fff; border:none; padding:10px 12px; border-radius:10px; cursor:pointer; display:none; box-shadow:0 6px 20px rgba(11,61,145,0.18); }
+
+        /* Responsividad */
+        @media (max-width:920px){
+            .header-inner{ flex-direction:column; align-items:flex-start; gap:12px; }
+            nav{ flex-wrap:wrap; }
+            body{ margin:14px; }
+        }
+
+        /* Impresión */
+        @media print{
+            nav, #toTop, .brand-logo{ display:none; }
+            body{ background:white; color:black; }
+            section{ box-shadow:none; border-left:4px solid #999; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="branding">
+            <div class="brand-logo" aria-hidden="true">IMG</div>
+            <div class="portada" aria-label="Portada estilo APA">
+                <h1>Ingeniería de Software</h1>
+                <div class="meta">Mariela Esperanza Félix Tomás • Universidad Mariano Gálvez • Ingeniería de Software — Ing. Carlos Godinez • 20/02/2026</div>
+            </div>
+        </div>
+        <div style="text-align:right; min-width:220px;">
+            <div style="background:var(--glass); padding:10px; border-radius:8px; color:#fff; font-size:0.95rem;">Blog con el tema: "Metodologías de Desarrollo de Software". </div>
+        </div>
+    </div>
+
+    <nav role="navigation" aria-label="Navegación principal">
+        <a href="#definicion">Definición</a>
+        <a href="#objetivos">Objetivos</a>
+        <a href="#metodologias">Metodologías</a>
+        <a href="#agiles">Ágiles</a>
+        <a href="#comparativa">Comparativa</a>
+        <a href="#conclusion">Conclusión</a>
+        <a href="#referencias">Referencias</a>
+    </nav>
+</header>
+
+<main>
+    <section class="lead" aria-labelledby="resumen">
+        <h3 id="resumen">Resumen (Abstract)</h3>
+        <p class="small">Este documento revisa los principios y prácticas de la ingeniería de software, compara modelos tradicionales y ágiles, presenta ejemplos prácticos aplicables en proyectos reales (p. ej., tienda en línea) y ofrece plantillas y recomendaciones para asegurar calidad y trazabilidad. El objetivo es ofrecer una guía breve y profesional para planificación y ejecución de proyectos de software.</p>
+    </section>
+
+<section id="definicion" aria-labelledby="def-title">
+    <h2 id="def-title">¿Qué es la Ingeniería de Software?</h2>
+
+    <p>
+        La ingeniería de software es una disciplina de la ingeniería que aplica principios,
+        métodos estructurados y técnicas sistemáticas para el análisis, diseño, desarrollo,
+        verificación, implementación y mantenimiento de sistemas informáticos. 
+        Su objetivo es construir software confiable, eficiente y de alta calidad,
+        capaz de satisfacer necesidades específicas dentro de restricciones de tiempo,
+        costo y recursos.
+    </p>
+
+    <p>
+        A diferencia de la programación aislada, la ingeniería de software abarca
+        todo el ciclo de vida del producto, incluyendo la definición de requisitos,
+        la planificación del proyecto, la gestión de riesgos, el aseguramiento de calidad
+        y la mejora continua. De esta manera, permite resolver problemas complejos
+        mediante soluciones tecnológicas estructuradas y sostenibles.
+    </p>
+
+    <h3>Ejemplo aplicado: Sistema de "Tienda en Línea"</h3>
+
+    <p>
+        En el desarrollo de una tienda en línea, la ingeniería de software organiza el proceso
+        desde la recolección de requisitos hasta la entrega y mantenimiento del sistema.
+        A continuación, se muestra una especificación basada en una historia de usuario:
+    </p>
+
+    <div class="code-example">
+Historia de usuario:
+Como cliente, quiero buscar productos por categoría y filtrar por precio y reseñas 
+para seleccionar artículos de manera rápida y confiable.
+
+Criterios de aceptación:
+- Filtros combinables (categoría, rango de precio, valoración mínima).
+- Resultados paginados (20 ítems por página).
+- Tiempo de respuesta menor a 2 segundos bajo carga prevista.
+- Pruebas automatizadas E2E para los módulos de búsqueda y pago.
+    </div>
+
+    <p class="small">
+        Esta especificación permite dividir el desarrollo en incrementos funcionales,
+        medir el cumplimiento mediante pruebas automatizadas y garantizar que el
+        sistema satisfaga los requisitos establecidos por el usuario.
+    </p>
+</section>
+
+<section id="objetivos">
+    <h2>Objetivos de la Ingeniería de Software</h2>
+
+    <p>La ingeniería de software combina aspectos técnicos, organizativos y de gestión para producir sistemas confiables, eficientes y mantenibles. Sus objetivos principales son:</p>
+
+    <ul>
+        <li><strong>Calidad del software:</strong> Entregar soluciones que cumplan requisitos funcionales y no funcionales (fiabilidad, rendimiento, usabilidad y seguridad).</li>
+        <li><strong>Gestión eficiente de proyectos:</strong> Planificar y controlar alcance, tiempo, coste y riesgo para completar los proyectos dentro de lo acordado.</li>
+        <li><strong>Satisfacción del usuario:</strong> Alinear el producto con las necesidades reales de los usuarios mediante validación continua y retroalimentación.</li>
+        <li><strong>Adaptabilidad y evolución:</strong> Diseñar sistemas que puedan evolucionar ante cambios de requisitos, tecnologías y escalado de uso.</li>
+        <li><strong>Seguridad y privacidad:</strong> Proteger datos y operaciones frente a accesos no autorizados y vulnerabilidades, incorporando buenas prácticas desde el diseño.</li>
+        <li><strong>Eficiencia operativa:</strong> Optimizar recursos (tiempo de respuesta, uso de memoria y procesador) para ofrecer un rendimiento adecuado bajo condiciones esperadas.</li>
+        <li><strong>Mantenibilidad y escalabilidad:</strong> Facilitar la corrección, mejora y expansión del sistema con bajo coste y riesgo.</li>
+        <li><strong>Medición y mejora continua:</strong> Implementar métricas (por ejemplo, cobertura de pruebas, lead time, MTTR, velocida del equipo) y procesos de revisión para tomar decisiones basadas en datos.</li>
+    </ul>
+
+    <p>Para alcanzar estos objetivos es recomendable definir indicadores clave (KPIs) desde el inicio del proyecto, establecer revisiones periódicas y aplicar prácticas de aseguramiento de calidad (pruebas automatizadas, revisiones de código, integración continua y despliegue controlado).</p>
+</section>
+<section id="metodologias">
+    <h2>Metodologías de Desarrollo de Software</h2>
+
+    <p>
+        Las metodologías de desarrollo de software son un conjunto de técnicas, métodos y procesos organizativos 
+        que permiten estructurar el trabajo de los equipos para diseñar, construir y mantener soluciones informáticas. 
+        Estas metodologías buscan optimizar el desarrollo, garantizar calidad y facilitar la gestión del proyecto.
+    </p>
+
+    <h3>Modelo en Cascada (Waterfall)</h3>
+    <p>
+        Es un modelo tradicional de enfoque lineal y secuencial. Cada etapa debe completarse antes de iniciar la siguiente: 
+        análisis de requerimientos, diseño, implementación, verificación y mantenimiento. 
+        Su principal ventaja es la documentación organizada en cada fase; sin embargo, presenta poca flexibilidad 
+        ante cambios una vez iniciado el proceso.
+    </p>
+
+    <h3>Modelo Incremental</h3>
+    <p>
+        Se basa en la construcción progresiva del producto final mediante incrementos funcionales. 
+        En cada etapa se agrega una nueva funcionalidad priorizada, permitiendo que el software 
+        pueda utilizarse parcialmente antes de estar completamente terminado. 
+        Es más flexible que el modelo en cascada y facilita entregas más rápidas.
+    </p>
+
+    <h3>Modelo Espiral</h3>
+    <p>
+        Combina características del modelo incremental y del prototipo, incorporando análisis de riesgos en cada ciclo. 
+        Las fases se desarrollan en forma de espiral: planificación, análisis de riesgos, desarrollo del prototipo 
+        y evaluación del cliente. Es especialmente útil en proyectos donde existe incertidumbre técnica o de requisitos.
+    </p>
+
+    <h3>Desarrollo Rápido de Aplicaciones (RAD)</h3>
+    <p>
+        El modelo RAD (Rapid Application Development) prioriza la construcción rápida de prototipos y la retroalimentación 
+        constante del usuario. Se caracteriza por equipos pequeños y entregas rápidas que reducen el tiempo de desarrollo. 
+        Entre sus beneficios destacan avances medibles, integración temprana de sistemas y adaptabilidad.
+    </p>
+</section>
+
+<section id="agiles">
+    <h2>Metodologías Ágiles</h2>
+
+    <p>
+        Las metodologías ágiles surgen como respuesta a las limitaciones de los modelos 
+        tradicionales de desarrollo. Se caracterizan por promover la colaboración constante 
+        entre equipos multidisciplinarios y clientes, priorizando la adaptación al cambio 
+        sobre la planificación rígida.
+    </p>
+
+    <p>
+        En este enfoque, los requisitos, el diseño y la implementación evolucionan de manera 
+        iterativa. La comunicación directa, el desarrollo incremental y la retroalimentación 
+        continua permiten ajustar el producto conforme cambian las necesidades del usuario.
+        Entre sus principales ventajas destacan la rápida respuesta a cambios y la entrega 
+        frecuente de valor.
+    </p>
+
+    <h3>Principios clave de las metodologías ágiles</h3>
+    <ul>
+        <li>Colaboración constante con el cliente.</li>
+        <li>Entregas incrementales y funcionales del producto.</li>
+        <li>Equipos autoorganizados y multidisciplinarios.</li>
+        <li>Adaptabilidad frente a cambios en los requisitos.</li>
+    </ul>
+
+    <h3>Ejemplo práctico de Sprint (Scrum)</h3>
+
+    <p>
+        Un sprint es una iteración de tiempo fijo en la que se desarrolla un conjunto 
+        específico de funcionalidades priorizadas en el backlog del producto.
+    </p>
+
+    <ol>
+        <li><strong>Duración:</strong> 2 semanas.</li>
+        <li><strong>Objetivos del sprint:</strong> Implementar autenticación de usuarios y búsqueda básica de productos.</li>
+        <li><strong>Actividades:</strong> planificación del sprint, desarrollo, pruebas unitarias, revisión y retrospectiva.</li>
+        <li><strong>Entregables:</strong> historias de usuario completadas, pruebas automatizadas ejecutadas y despliegue en entorno de staging.</li>
+    </ol>
+
+    <p>
+        Este enfoque permite validar funcionalidades tempranamente, detectar errores con 
+        anticipación y mejorar progresivamente el producto mediante ciclos cortos de desarrollo.
+    </p>
+</section>
+
+<section id="comparativa">
+    <h2>Tabla comparativa de metodologías de desarrollo</h2>
+
+    <table style="width:100%; border-collapse: collapse; margin-top:20px;">
+        <thead style="background:#3A86FF; color:white;">
+            <tr>
+                <th style="padding:12px; border:1px solid #ddd;">Metodología</th>
+                <th style="padding:12px; border:1px solid #ddd;">Ventaja principal</th>
+                <th style="padding:12px; border:1px solid #ddd;">Desventaja / Riesgo</th>
+                <th style="padding:12px; border:1px solid #ddd;">Característica clave</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr style="background:#f9fbff;">
+                <td style="padding:10px; border:1px solid #ddd;"><strong>Cascada (Waterfall)</strong></td>
+                <td style="padding:10px; border:1px solid #ddd;">Documentación en cada fase y proceso organizado secuencialmente.</td>
+                <td style="padding:10px; border:1px solid #ddd;">Inflexibilidad ante cambios una vez iniciada la siguiente etapa.</td>
+                <td style="padding:10px; border:1px solid #ddd;">Etapas lineales: requerimientos → diseño → implementación → verificación → mantenimiento.</td>
+            </tr>
+
+            <tr>
+                <td style="padding:10px; border:1px solid #ddd;"><strong>Incremental</strong></td>
+                <td style="padding:10px; border:1px solid #ddd;">Entrega progresiva de funcionalidades priorizadas.</td>
+                <td style="padding:10px; border:1px solid #ddd;">Requiere correcta priorización y planificación de incrementos.</td>
+                <td style="padding:10px; border:1px solid #ddd;">Divide el proyecto en incrementos funcionales entregados por etapas.</td>
+            </tr>
+
+            <tr style="background:#f9fbff;">
+                <td style="padding:10px; border:1px solid #ddd;"><strong>Espiral</strong></td>
+                <td style="padding:10px; border:1px solid #ddd;">Minimiza riesgos mediante análisis continuo.</td>
+                <td style="padding:10px; border:1px solid #ddd;">Mayor complejidad en la gestión del proyecto.</td>
+                <td style="padding:10px; border:1px solid #ddd;">Combina modelo incremental y prototipo con análisis de riesgos en cada ciclo.</td>
+            </tr>
+
+            <tr>
+                <td style="padding:10px; border:1px solid #ddd;"><strong>Prototipo</strong></td>
+                <td style="padding:10px; border:1px solid #ddd;">Permite obtener retroalimentación temprana del cliente.</td>
+                <td style="padding:10px; border:1px solid #ddd;">Puede generar cambios constantes si no se controla adecuadamente.</td>
+                <td style="padding:10px; border:1px solid #ddd;">Basado en ensayo y error mediante construcción rápida de prototipos.</td>
+            </tr>
+
+            <tr style="background:#f9fbff;">
+                <td style="padding:10px; border:1px solid #ddd;"><strong>RAD (Desarrollo Rápido de Aplicaciones)</strong></td>
+                <td style="padding:10px; border:1px solid #ddd;">Entregas rápidas y avances medibles con retroalimentación constante.</td>
+                <td style="padding:10px; border:1px solid #ddd;">Requiere alta participación de usuarios y equipos pequeños especializados.</td>
+                <td style="padding:10px; border:1px solid #ddd;">Prototipado rápido y ciclos cortos de desarrollo.</td>
+            </tr>
+
+            <tr>
+                <td style="padding:10px; border:1px solid #ddd;"><strong>Metodologías Ágiles</strong></td>
+                <td style="padding:10px; border:1px solid #ddd;">Rápida respuesta a cambios y entregas continuas del producto.</td>
+                <td style="padding:10px; border:1px solid #ddd;">Dependencia del liderazgo y menor documentación formal.</td>
+                <td style="padding:10px; border:1px solid #ddd;">Colaboración constante y desarrollo evolutivo.</td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+<section id="conclusion">
+    <h2>Conclusión</h2>
+
+    <p>
+        La ingeniería de software constituye una disciplina fundamental para el desarrollo
+        sistemático, controlado y eficiente de sistemas informáticos. A lo largo del análisis
+        de las metodologías tradicionales y ágiles, se evidencia que no existe un modelo
+        universalmente superior, sino que la elección depende del contexto del proyecto,
+        la estabilidad de los requisitos, el nivel de riesgo, el presupuesto disponible
+        y la experiencia del equipo de desarrollo.
+    </p>
+
+    <p>
+        Los modelos tradicionales, como el enfoque en cascada, resultan adecuados cuando
+        los requisitos están claramente definidos y existe baja probabilidad de cambios.
+        Por otro lado, las metodologías ágiles ofrecen mayor flexibilidad y capacidad de
+        adaptación ante entornos dinámicos, promoviendo la colaboración constante y la
+        entrega incremental de valor.
+    </p>
+
+    <p>
+        Independientemente del modelo adoptado, es imprescindible incorporar prácticas
+        de aseguramiento de calidad, tales como pruebas automatizadas, integración
+        continua (CI), revisiones de código y monitoreo de desempeño. Estas prácticas
+        fortalecen la confiabilidad del sistema y reducen riesgos asociados a fallos
+        en producción.
+    </p>
+
+    <p>
+        Como recomendación estratégica, se sugiere definir métricas claras de seguimiento
+        (velocidad del equipo, lead time, cobertura de pruebas, tasa de defectos),
+        evaluarlas periódicamente y utilizarlas como base para la mejora continua.
+        De esta manera, la ingeniería de software no solo cumple con su objetivo técnico,
+        sino que también aporta valor organizacional y sostenibilidad a largo plazo.
+    </p>
+</section>
+
+
+<section id="apendice">
+    <h2>Apéndice: Herramientas y Plantillas Prácticas</h2>
+
+    <p>
+        El uso de plantillas estructuradas facilita la estandarización del trabajo en los 
+        proyectos de ingeniería de software. Estas herramientas permiten documentar 
+        requisitos, validar funcionalidades y garantizar calidad durante el ciclo de vida 
+        del desarrollo.
+    </p>
+
+    <h3>Plantilla de Historia de Usuario (Metodologías Ágiles)</h3>
+    <p>
+        Las historias de usuario permiten describir requisitos desde la perspectiva del 
+        usuario final, promoviendo claridad y enfoque en el valor entregado.
+    </p>
+
+    <div class="code-example">
+Como [rol del usuario], 
+quiero [funcionalidad o acción] 
+para [beneficio o valor esperado].
+
+Criterios de aceptación:
+- Condición 1 verificable.
+- Condición 2 verificable.
+- Restricciones o límites definidos.
+    </div>
+
+    <p>
+        Esta estructura favorece la comunicación entre cliente y equipo técnico, y 
+        facilita la validación de requisitos en cada iteración.
+    </p>
+
+    <h3>Ejemplo de Caso de Prueba</h3>
+    <p>
+        Los casos de prueba forman parte del aseguramiento de calidad y permiten 
+        verificar que el sistema cumple con los requisitos establecidos.
+    </p>
+
+    <div class="code-example">
+Caso de prueba: Búsqueda por categoría devuelve resultados correctos.
+
+Precondición:
+- 50 productos registrados en la base de datos.
+- 10 productos pertenecen a la categoría "Electrónica".
+
+Pasos:
+1. Acceder al módulo de búsqueda.
+2. Seleccionar el filtro "Electrónica".
+3. Ejecutar la búsqueda.
+
+Resultado esperado:
+- El sistema muestra al menos 10 productos.
+- La paginación está activa si los resultados superan el límite por página.
+- El tiempo de respuesta es menor a 2 segundos.
+    </div>
+
+    <p>
+        La documentación de pruebas contribuye a la trazabilidad de requisitos y 
+        reduce la probabilidad de defectos en producción, fortaleciendo la calidad 
+        del software desarrollado.
+    </p>
+</section>
+
+    <section id="referencias">
+        <h2>Referencias (ejemplos en APA 7)</h2>
+        <div class="small">
+            <div>Beck, K., et al. (2001). Manifesto for Agile Software Development. https://agilemanifesto.org/</div>
+            <div>Pressman, R. S., & Maxim, B. R. (2015). Software Engineering: A Practitioner's Approach (8ª ed.). McGraw-Hill Education.</div>
+            <div>Sommerville, I. (2016). Software Engineering (10ª ed.). Pearson.</div>
+            <div>Boehm, B. W. (1988). A spiral model of software development and enhancement. IEEE Computer, 21(5), 61–72.</div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Mariela Esperanza Félix Tomás • Ingeniería de Software — Universidad Mariano Gálvez • 2026
+</footer>
+
+<button id="toTop" aria-label="Volver arriba">↑</button>
+
+<script>
+    // Mostrar/ocultar botón y smooth scroll
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+        toTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Resaltar enlace de nav activo
+    const navLinks = document.querySelectorAll('nav a');
+    const sections = document.querySelectorAll('main section[id]');
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            const id = e.target.id;
+            const link = document.querySelector(`nav a[href="#${id}"]`);
+            if (e.isIntersecting && link) {
+                navLinks.forEach(n => n.classList.remove('active'));
+                link.classList.add('active');
+            }
+        });
+    }, { threshold: 0.55 });
+    sections.forEach(s => io.observe(s));
+</script>
+
+</body>
+</html>
