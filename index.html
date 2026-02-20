@@ -22,20 +22,25 @@
         html,body{ height:100%; }
         body {
             margin: 24px auto;
-            max-width: 1100px;
-            font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+            max-width: 780px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
             background-color: var(--bg);
             color: #0f1724;
-            line-height: 1.7;
+            line-height: 2; /* interlineado doble según APA 7ª (impresión) */
             -webkit-font-smoothing:antialiased;
+            text-align: left;
+            padding-left: 18px;
+            padding-right: 18px;
         }
 
         header{
             background: linear-gradient(90deg, rgba(11,61,145,0.95), rgba(184,50,128,0.85));
             color: white;
-            padding: 36px;
+            padding: 24px 28px;
             border-radius: 10px;
-            box-shadow: 0 12px 40px rgba(11,61,145,0.08);
+            box-shadow: 0 10px 30px rgba(11,61,145,0.08);
+            margin-bottom: 12px;
         }
 
         .header-inner{ display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
@@ -44,7 +49,7 @@
         .portada {
             max-width:780px;
         }
-        .portada h1{ font-family:'Merriweather', serif; margin:0; font-size:1.6rem; letter-spacing:0.2px; }
+        .portada h1{ font-family:'Merriweather', serif; margin:0; font-size:1.45rem; letter-spacing:0.2px; }
         .meta{ font-size:0.95rem; opacity:0.95; margin-top:6px; }
 
         /* Navegación */
@@ -53,9 +58,9 @@
             gap:10px;
             justify-content:center;
             align-items:center;
-            margin-top:18px;
+            margin-top:12px;
             background:rgba(255,255,255,0.06);
-            padding:10px;
+            padding:8px;
             border-radius:10px;
             backdrop-filter: blur(4px);
         }
@@ -72,19 +77,43 @@
 
         /* Layout principal */
         main{ margin-top:20px; display:grid; grid-template-columns: 1fr; gap:20px; }
-        .lead{ background:var(--surface); padding:16px; border-radius:10px; color:var(--muted); box-shadow:0 6px 18px rgba(11,61,145,0.03); }
+        .lead{ background:var(--surface); padding:14px 16px; border-radius:10px; color:var(--muted); box-shadow:0 6px 18px rgba(11,61,145,0.03); margin-bottom:6px; }
 
         section{
-            padding:24px;
+            padding:20px;
             background:var(--card);
             border-radius:10px;
-            box-shadow: 0 8px 20px rgba(15,23,36,0.04);
-            border-left:6px solid var(--accent);
+            box-shadow: 0 6px 18px rgba(15,23,36,0.04);
+            border-left:4px solid var(--accent);
+            margin-bottom:14px;
         }
-        h2{ color:var(--primary); font-family:'Merriweather', serif; margin-top:0; }
-        h3{ color:var(--accent); margin-bottom:6px; }
+        h2{ color:var(--primary); font-family:'Merriweather', serif; margin-top:0; margin-bottom:10px; font-size:1.25rem; }
+        h3{ color:var(--accent); margin-bottom:8px; font-size:1.05rem; }
 
-        .code-example{ background:#f6f8fb; border:1px solid #e6eef7; padding:12px; border-radius:8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; font-size:0.95rem; color:#0b1220; }
+        /* APA: párrafos con sangría de primera línea (0,5 pulgada) y doble espacio */
+        section p, .lead p, .small p {
+            text-indent: 0.5in;
+            margin: 0 0 1em 0;
+            line-height: 2;
+        }
+
+        /* Evitar sangría en encabezados, listas y ejemplos de código */
+        h2, h3, nav, ul, ol, .code-example, .brand-logo, header, footer { text-indent: 0; }
+        .code-example { line-height: 1.35; text-indent: 0; white-space: pre-wrap; }
+
+        /* Listas con interlineado doble para cumplir APA */
+        ul, ol { line-height: 2; }
+
+        /* Referencias: sangría francesa (hanging indent) y doble espacio */
+        #referencias .small { line-height: 2; }
+        #referencias .small > div {
+            display: block;
+            margin-bottom: 0.5rem;
+            padding-left: 0.5in; /* espacio para la sangría francesa */
+            text-indent: -0.5in;
+        }
+
+        .code-example{ background:#fbfdff; border:1px solid #e6eef7; padding:12px; border-radius:8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; font-size:0.95rem; color:#0b1220; margin:10px 0; }
 
         /* Tabla comparativa */
         table{ width:100%; border-collapse:collapse; margin-top:12px; }
@@ -92,11 +121,11 @@
         th{ background:#fbfdff; color:var(--primary); font-weight:700; }
 
         /* Glosario/apéndice estilo */
-        .small{ font-size:0.9rem; color:var(--muted); }
+        .small{ font-size:0.95rem; color:var(--muted); }
         .card-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
 
         /* Footer y elemento interactivo */
-        footer{ text-align:center; color:var(--muted); padding:16px; margin-top:12px; font-weight:600; }
+        footer{ text-align:center; color:var(--muted); padding:14px; margin-top:12px; font-weight:600; font-size:0.95rem; }
         #toTop{ position:fixed; right:20px; bottom:24px; background:var(--primary); color:#fff; border:none; padding:10px 12px; border-radius:10px; cursor:pointer; display:none; box-shadow:0 6px 20px rgba(11,61,145,0.18); }
 
         /* Responsividad */
@@ -109,8 +138,9 @@
         /* Impresión */
         @media print{
             nav, #toTop, .brand-logo{ display:none; }
-            body{ background:white; color:black; }
+            body{ background:white; color:black; margin:1in; max-width:6.5in; }
             section{ box-shadow:none; border-left:4px solid #999; }
+            .code-example{ background:transparent; border: none; }
         }
     </style>
 </head>
@@ -143,7 +173,7 @@
 
 <main>
     <section class="lead" aria-labelledby="resumen">
-        <h3 id="resumen">Resumen (Abstract)</h3>
+        <h3 id="resumen">Introducción</h3>
         <p class="small">Este documento revisa los principios y prácticas de la ingeniería de software, compara modelos tradicionales y ágiles, presenta ejemplos prácticos aplicables en proyectos reales (p. ej., tienda en línea) y ofrece plantillas y recomendaciones para asegurar calidad y trazabilidad. El objetivo es ofrecer una guía breve y profesional para planificación y ejecución de proyectos de software.</p>
     </section>
 
@@ -461,12 +491,25 @@ Resultado esperado:
 </section>
 
     <section id="referencias">
-        <h2>Referencias (ejemplos en APA 7)</h2>
+        <h2>Referencias </h2>
         <div class="small">
-            <div>Beck, K., et al. (2001). Manifesto for Agile Software Development. https://agilemanifesto.org/</div>
-            <div>Pressman, R. S., & Maxim, B. R. (2015). Software Engineering: A Practitioner's Approach (8ª ed.). McGraw-Hill Education.</div>
-            <div>Sommerville, I. (2016). Software Engineering (10ª ed.). Pearson.</div>
-            <div>Boehm, B. W. (1988). A spiral model of software development and enhancement. IEEE Computer, 21(5), 61–72.</div>
+            <h3>Citas en el texto (autor, año)</h3>
+            <ul>
+                <li>Una autor: <em>(García, 2020)</em></li>
+                <li>Dos autores: <em>(García & López, 2020)</em></li>
+                <li>Tres o más autores: primera vez y siguientes: <em>(García et al., 2020)</em></li>
+                <li>Narrativa: use el apellido como parte de la oración: <em>García (2020) indica que...</em></li>
+            </ul>
+
+            <h3>Ejemplos comunes</h3>
+            <div style="margin-top:8px;">
+                <div><strong>Libro (un autor)</strong><br>García, M. (2018). <em>Introducción a la ingeniería de software</em>. Editorial Ejemplo.</div>
+                <div style="margin-top:6px;"><strong>Libro (varios autores)</strong><br>Pressman, R. S., & Maxim, B. R. (2015). <em>Software Engineering: A Practitioner's Approach</em> (8ª ed.). McGraw-Hill Education.</div>
+                <div style="margin-top:6px;"><strong>Página web</strong><br>Beck, K., et al. (2001). Manifesto for Agile Software Development. https://agilemanifesto.org/</div>
+            </div>
+
+
+           
         </div>
     </section>
 </main>
@@ -503,3 +546,4 @@ Resultado esperado:
 
 </body>
 </html>
+
